@@ -37,6 +37,7 @@ const usage = `Alela Go · web compiler
   alela routes [DIR]
   alela check [--strict] [--secret-env NAME] [DIR]
   alela generate -o NEW_DIR [DIR]
+  alela export -o NEW_DIR [--base /PATH/] [DIR]
   alela build [-o FILE] [DIR]
   alela run [-addr 127.0.0.1:8080] [DIR]
   alela dev [-addr 127.0.0.1:8080] [DIR]
@@ -63,6 +64,10 @@ func run(ctx context.Context, args []string) error {
 	addr := flags.String("addr", "127.0.0.1:8080", "listen address")
 	output := flags.String("o", "", "output path")
 	var multiHost, library bool
+	var exportBase string
+	if op == "export" {
+		flags.StringVar(&exportBase, "base", "/", "static hosting base path")
+	}
 	var module string
 	if op == "init" {
 		flags.BoolVar(&library, "lib", false, "create a component library")
@@ -132,6 +137,12 @@ func run(ctx context.Context, args []string) error {
 		return initProject(ctx, root, multiHost)
 	case "bundle":
 		return build.Bundle(ctx, root)
+	case "export":
+		if err := build.Export(ctx, root, *output, exportBase); err != nil {
+			return err
+		}
+		fmt.Println(*output)
+		return nil
 	case "routes", "generate":
 		if op == "routes" {
 			return printRoutes(root, root, nil)

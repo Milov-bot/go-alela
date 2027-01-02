@@ -269,3 +269,7 @@ License, v. 2.0. If a copy of the MPL was not distributed with this
 file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 See [LICENSE](LICENSE) for the full text and [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+### Static export
+
+Run `alela export -o dist --base /my-repository/ .` for a single-site static project. Publish only the resulting HTML and assets to a static host. See `alela docs export` for supported routes, base paths and limitations.

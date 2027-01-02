@@ -12,7 +12,7 @@ Choose an empty directory. Set ALELA_SOURCE to an absolute path to select a chec
 
 Edit main.go for server setup and alela/routes/www/+page.alela for the homepage. Run alela bundle DIR after editing route declarations or templates. Commit alela/bundle.go and alela/zz_output together if using plain go build. Never edit generated Go by hand.
 
-Use alela routes DIR to inspect dispatch and alela build DIR to produce .alela/server. Flags precede DIR. The original alela new layout uses routes/ and server/ directly. Keep each project's existing layout.
+Use alela routes DIR to inspect dispatch and alela build DIR to produce .alela/server. Flags precede DIR. For a serverless static website use `alela export -o dist --base /repository/ .` (see `alela docs export`). The original alela new layout uses routes/ and server/ directly. Keep each project's existing layout.
 
 ## Several hosts
 
